@@ -59,6 +59,10 @@ def get_sales_backend(db: Session = Depends(get_db_session1)) -> SalesBackend:
 def read_root():
     return {"message": "Welcome to the Sales API"}
 
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
 @app.post("/api/sales/", dependencies=[Depends(verify_api_key)])
 def create_sale_api(
     payload: SaleInput,
