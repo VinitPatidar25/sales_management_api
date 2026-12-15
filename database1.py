@@ -3,11 +3,13 @@ from datetime import datetime
 from urllib.parse import quote_plus
 from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime
 from sqlalchemy.orm import declarative_base, sessionmaker
+from dotenv import load_dotenv
 
     # Fallback: individual env variables se URL banana
-
-USER = os.environ["USER"]
-PASSWORD =quote_plus(os.environ["PASSWORD"])
+  # .env file se environment variables load karein
+load_dotenv()
+USER = os.environ["PGUSER"]
+PASSWORD =quote_plus(os.environ["PGPASSWORD"])
 HOST = os.environ["HOST"]
 PORT = os.getenv("PORT", "5432")
 DATABASE = os.environ["DATABASE"]
